@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+body {
+    background-color: var(--vscode-sideBar-background);
+    color: var(--vscode-sideBar-foreground);
+    font-family: var(--vscode-font-family);
+    font-size: var(--vscode-font-size);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--vscode-sideBarSectionHeader-background);
+    border-bottom: 1px solid var(--vscode-divider);
+}
+
+.title {
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.chat-area {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.msg {
+    padding: 10px;
+    border-radius: 4px;
+    max-width: 90%;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.user-msg {
+    align-self: flex-end;
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    border: 1px solid var(--vscode-button-secondaryBorder);
+}
+
+.ai-msg {
+    align-self: flex-start;
+    background-color: var(--vscode-editor-background);
+    color: var(--vscode-editor-foreground);
+    border: 1px solid var(--vscode-widget-border);
+}
+
+.controls {
+    padding: 12px;
+    background: var(--vscode-sideBar-background);
+    border-top: 1px solid var(--vscode-divider);
+}
+
+.select-box, .input-field {
+    width: 100%;
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border);
+    padding: 7px;
+    margin-bottom: 8px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.btn-execute {
+    width: 100%;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-execute:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+#settings-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--vscode-sideBar-background);
+    z-index: 1000;
+    padding: 15px;
+}
+
+.settings-label {
+    font-size: 10px;
+    margin-bottom: 4px;
+    display: block;
+    opacity: 0.7;
+}

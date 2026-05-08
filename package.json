@@ -1,0 +1,59 @@
+
+{
+  "name": "brobitz-coder",
+  "displayName": "Brobitz Coder",
+  "description": "AI Autocomplete and Chat powered by Groq",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "AI"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Brobitz Coder",
+      "properties": {
+        "brobitzCoder.groqApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Groq API Key. Get it from https://console.groq.com/keys"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "brobitz-sidebar",
+          "title": "Brobitz AI",
+          "icon": "$(sparkle)"
+        }
+      ]
+    },
+    "views": {
+      "brobitz-sidebar": [
+        {
+          "type": "webview",
+          "id": "brobitz-chat-view",
+          "name": "Chat with Brobitz"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "groq-sdk": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
