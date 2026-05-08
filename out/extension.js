@@ -6,6 +6,22 @@ const groqClient_1 = require("./groqClient");
 function activate(context) {
     const chatProvider = new BrobitzChatProvider(context.extensionUri);
     context.subscriptions.push(vscode.window.registerWebviewViewProvider("brobitz-chat-view", chatProvider));
+    // Register inline completion provider
+    const provider = vscode.languages.registerInlineCompletionItemProvider({ language: '*' }, {
+        provideInlineCompletionItems: async (document, position, context, token) => {
+            const config = vscode.workspace.getConfiguration('brobitzCoder');
+            const enabled = config.get('autocompleteEnabled', false);
+            if (!enabled)
+                return [];
+            const prefix = document.getText(new vscode.Range(new vscode.Position(0, 0), position));
+            const model = 'llama-3.3-70b-versatile';
+            const suggestion = await (0, groqClient_1.getAutocompleteSuggestion)(prefix, '', model);
+            if (!suggestion)
+                return [];
+            return [new vscode.InlineCompletionItem(suggestion, new vscode.Range(position, position))];
+        }
+    });
+    context.subscriptions.push(provider);
 }
 class BrobitzChatProvider {
     constructor(_extensionUri) {
@@ -14,10 +30,18 @@ class BrobitzChatProvider {
     resolveWebviewView(webviewView) {
         webviewView.webview.options = { enableScripts: true };
         webviewView.webview.html = this._getHtml(webviewView.webview);
+        // Set initial autocomplete state
+        const config = vscode.workspace.getConfiguration('brobitzCoder');
+        const enabled = config.get('autocompleteEnabled', false);
+        webviewView.webview.postMessage({ command: 'setAutocomplete', enabled });
         webviewView.webview.onDidReceiveMessage(async (data) => {
             if (data.command === 'sendPrompt') {
                 const response = await (0, groqClient_1.getGroqResponse)(data.text, data.model);
                 webviewView.webview.postMessage({ command: 'receiveResponse', text: response });
+            }
+            else if (data.command === 'toggleAutocomplete') {
+                const config = vscode.workspace.getConfiguration('brobitzCoder');
+                await config.update('autocompleteEnabled', data.enabled, vscode.ConfigurationTarget.Global);
             }
         });
     }
@@ -58,9 +82,9 @@ class BrobitzChatProvider {
                 </div>
                 
                 <span class="settings-label">AUTOCOMPLETE ENGINE</span>
-                <select class="select-box">
-                    <option>ENABLED</option>
-                    <option>DISABLED</option>
+                <select id="autocompleteSelect" class="select-box" onchange="toggleAutocomplete()">
+                    <option value="enabled">ENABLED</option>
+                    <option value="disabled">DISABLED</option>
                 </select>
 
                 <span class="settings-label">PRIMARY LANGUAGE</span>
@@ -77,6 +101,11 @@ class BrobitzChatProvider {
                     const menu = document.getElementById('settings-menu');
                     menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
                 }
+                function toggleAutocomplete() {
+                    const select = document.getElementById('autocompleteSelect');
+                    const enabled = select.value === 'enabled';
+                    vscode.postMessage({ command: 'toggleAutocomplete', enabled });
+                }
                 function send() {
                     const text = document.getElementById('prompt').value;
                     const model = document.getElementById('modelSelect').value;
@@ -89,6 +118,8 @@ class BrobitzChatProvider {
                     const msg = event.data;
                     if (msg.command === 'receiveResponse') {
                         document.getElementById('chat').innerHTML += '<div class="msg ai-msg">' + msg.text + '</div>';
+                    } else if (msg.command === 'setAutocomplete') {
+                        document.getElementById('autocompleteSelect').value = msg.enabled ? 'enabled' : 'disabled';
                     }
                 });
             </script>

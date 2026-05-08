@@ -11,7 +11,9 @@
     "Programming Languages",
     "AI"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
@@ -21,6 +23,11 @@
           "type": "string",
           "default": "",
           "description": "Your Groq API Key. Get it from https://console.groq.com/keys"
+        },
+        "brobitzCoder.autocompleteEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable AI-powered autocomplete suggestions"
         }
       }
     },

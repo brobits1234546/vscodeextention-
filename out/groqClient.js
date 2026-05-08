@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getGroqResponse = getGroqResponse;
+exports.getAutocompleteSuggestion = getAutocompleteSuggestion;
 const groq_sdk_1 = require("groq-sdk");
 const vscode = require("vscode");
 // Use API Key from configuration
@@ -25,5 +26,9 @@ async function getGroqResponse(prompt, modelId) {
     catch (e) {
         return "ERROR: Connection to Groq failed. Check your API key.";
     }
+}
+async function getAutocompleteSuggestion(prefix, suffix, modelId) {
+    const prompt = `Complete the following code snippet. Provide only the completion text without any explanations or markdown:\n\n${prefix}`;
+    return getGroqResponse(prompt, modelId);
 }
 //# sourceMappingURL=groqClient.js.map

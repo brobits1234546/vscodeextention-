@@ -26,3 +26,8 @@ export async function getGroqResponse(prompt: string, modelId: string) {
         return "ERROR: Connection to Groq failed. Check your API key.";
     }
 }
+
+export async function getAutocompleteSuggestion(prefix: string, suffix: string, modelId: string): Promise<string> {
+    const prompt = `Complete the following code snippet. Provide only the completion text without any explanations or markdown:\n\n${prefix}`;
+    return getGroqResponse(prompt, modelId);
+}
